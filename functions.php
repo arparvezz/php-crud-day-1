@@ -17,7 +17,11 @@ function getData($q){
 
 function postData($name,$description){
     global $connect;
-    $q = "INSERT INTO tasks(`name`,`description`) VALUES('$name','$description')";
+
+    // added support for special characters
+    $fname = mysqli_real_escape_string($connect,$name);
+    $fdescription = mysqli_real_escape_string($connect,$description);
+    $q = "INSERT INTO tasks(`name`,`description`) VALUES('$fname','$fdescription')";
     try{
         mysqli_query($connect,$q);
     }catch(Exception $e){
